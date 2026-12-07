@@ -1,8 +1,8 @@
 {
   "name": "voicedock",
   "displayName": "VoiceDock",
-  "version": "1.1.1",
-  "description": "Build, test and improve phone and web voice assistants on VoiceDock: the VoiceDock MCP server plus skills for prompting per model, model choice, tools and transfers, and testing.",
+  "version": "1.1.2",
+  "description": "Build, test and improve phone and web voice assistants on VoiceDock: the VoiceDock MCP server plus skills for prompting per model, model choice, tools and transfers, and testing. Connects only to VoiceDock's own MCP server (mcp.voicedock.ai, OAuth sign-in) and reads public docs on doc.voicedock.ai. It stores no keys and sends only the assistant configuration and requests you ask for to your VoiceDock account.",
   "author": {
     "name": "VoiceDock",
     "url": "https://voicedock.ai"

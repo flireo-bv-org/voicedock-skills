@@ -47,6 +47,7 @@ The MCP server is `https://mcp.voicedock.ai/mcp`. It signs in with your own Voic
 
 - The plugin contains only instructions (skills) and the address of the VoiceDock MCP server. It runs no code on your computer: no hooks, no scripts, no local servers.
 - The MCP server uses OAuth: you sign in with your VoiceDock account in your browser. No API key is stored in the plugin or in your Claude settings.
+- It connects only to VoiceDock's own MCP server (`mcp.voicedock.ai`) and reads public documentation on `doc.voicedock.ai`. It sends only the assistant configuration and the requests you ask for, to your own VoiceDock account.
 - It reaches only the organisations your account belongs to, and every answer names the organisation it came from.
 - Every tool is marked as reading or changing, so Claude can ask for your approval before it creates, changes or deletes anything. Calls that cost credits (test runs) are only started when you ask.
 - Privacy policy: https://trust.voicedock.ai/legal/privacy-policy

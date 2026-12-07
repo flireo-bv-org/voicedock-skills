@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2
+
+- The plugin now works only through the VoiceDock MCP server with OAuth sign-in. Skills no longer point to other endpoints or to API keys; actions that need them (outbound calls, live call control, campaigns, starting Arena runs) are done in the VoiceDock dashboard.
+- The description says which services the plugin connects to and what it sends.
+
 ## 1.1.1
 
 - `voicedock-whitelabel-partners`: how to handle the block with the customer's own frequently asked questions in the system prompt (leave it as it is; it is rebuilt from the customer's list on every save).
