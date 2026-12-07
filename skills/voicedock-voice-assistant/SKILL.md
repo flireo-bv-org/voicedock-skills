@@ -13,8 +13,8 @@ Related skills in this plugin: `voicedock-model-choice` (step 2), `voicedock-pro
 
 ## 0. Connect
 
-- MCP (preferred): `https://mcp.voicedock.ai/mcp` (the VoiceDock plugin adds it), OAuth sign-in with your VoiceDock account, no key to paste. One tool per API endpoint. Outbound calls, live call control, campaigns and starting test runs are only on the full endpoint `https://mcp.hmsovereign.com/mcp` or the REST API. If the account has more than one organisation, call `listOrganizations` first and pass `organization_id` on every call.
-- REST: `https://api.hmsovereign.com/api/v1`, header `Authorization: Bearer <key>`. Keys start with `fl_`. Read the key from an environment variable; never print it.
+- Work through the VoiceDock MCP server that this plugin adds (`https://mcp.voicedock.ai/mcp`). The user signs in with their VoiceDock account in the browser (OAuth); there is no key to paste, read or store. One tool per API endpoint. Outbound calls, live call control, campaigns and starting test runs are not available through this server: tell the user to do those in the VoiceDock dashboard. If the account has more than one organisation, call `listOrganizations` first and pass `organization_id` on every call.
+- Never ask for, read or handle API keys, passwords or tokens. Send only what the task needs to the VoiceDock MCP server.
 - Docs index for agents: `https://doc.voicedock.ai/llms.txt`. Its top section lists the rules and every valid provider, model and voice. Read it before writing any config.
 
 ## 1. Pin down what the assistant must do

@@ -21,7 +21,7 @@ Test a copy, not the assistant real callers reach. Calls to a live number send r
 | Arena: simulated callers with persona, noise, interruptions, verdict per criterion | Repeatable series, regressions | `https://doc.voicedock.ai/docs/features/arena` |
 | A human calling | The voice, real background noise, a real transfer | - |
 
-Arena places real calls: it needs a second number of the user's own with a SIP trunk, and it costs credits. Tell the user what a run costs before you start it. The plugin's MCP server (`mcp.voicedock.ai`) can set up suites and cases and read results, but starting a run needs the full endpoint `mcp.hmsovereign.com` or the REST API. Arena never places transfers; test those by hand. Never test by calling real people.
+Arena places real calls: it needs a second number of the user's own with a SIP trunk, and it costs credits. Tell the user what a run costs before you start it. The plugin's MCP server (`mcp.voicedock.ai`) can set up suites and cases and read results, but a run is started by the user in the VoiceDock dashboard. Arena never places transfers; test those by hand. Never test by calling real people.
 
 ## 3. Test-caller rules
 
