@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.5
+
+- Setting a SIP trunk, WhatsApp calling or your own provider API keys now happens outside the conversation: the connector no longer takes those secrets. The skill says where to do it in the dashboard, and which docs page covers doing it through the API yourself.
+
 ## 1.1.4
 
 - Skills no longer tell Claude to fetch instructions from the docs site; voices come from `listVoices` and an unknown model name is refused with the valid list. Doc links stay as reading for the user.

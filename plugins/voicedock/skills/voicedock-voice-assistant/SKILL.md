@@ -15,6 +15,15 @@ Related skills in this plugin: `voicedock-model-choice` (step 2), `voicedock-pro
 
 - Work through the VoiceDock MCP server that this plugin adds (`https://mcp.voicedock.ai/mcp`). The user signs in with their VoiceDock account in the browser (OAuth); there is no key to paste, read or store. One tool per API endpoint. Outbound calls, live call control, campaigns, starting test runs and adding or testing the user's own MCP servers are not available through this server: tell the user to do those in the VoiceDock dashboard. If the account has more than one organisation, call `listOrganizations` first and pass `organization_id` on every call.
 - Never ask for, read or handle API keys, passwords or tokens. Send only what the task needs to the VoiceDock MCP server.
+- Some setup needs a secret from another service, and this connector does not take it, so it never passes through the conversation. Tell the user where to enter it themselves, then continue with the rest through the connector:
+
+  | Setup | Where the user does it | Docs page for doing it through the API |
+  |---|---|---|
+  | SIP trunk of their own provider (password) | Dashboard, Integrations | `https://doc.voicedock.ai/docs/configuration/sip-trunks` |
+  | WhatsApp calling (SIP password from Meta) | Dashboard, Numbers, the number, WhatsApp calling | `https://doc.voicedock.ai/docs/integrations/whatsapp-calling` |
+  | Their own provider API keys (BYOK) | Dashboard, Integrations | `https://doc.voicedock.ai/docs/integrations/byok-setup` |
+
+  Through the API the user runs the request themselves with their own VoiceDock API key. Do not ask them to paste the secret or the key into the chat, and do not run the request for them. Once the trunk exists, you can assign it to a number (`updateNumber`) and see it with `listSipTrunks`.
 - The docs index `https://doc.voicedock.ai/llms.txt` lists every valid provider, model and voice, for the user to check.
 
 ## 1. Pin down what the assistant must do
