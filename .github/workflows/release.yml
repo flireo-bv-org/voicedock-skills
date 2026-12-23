@@ -27,7 +27,14 @@ jobs:
       - name: Build the zip
         run: |
           cd plugins/voicedock && zip -r ../../voicedock-plugin.zip .claude-plugin .mcp.json skills README.md LICENSE
+      - name: Build the OpenAI zip (ChatGPT and Codex)
+        run: |
+          mkdir -p build/openai/assets
+          cp openai/plugin.json openai/mcp.json build/openai/
+          cp -r plugins/voicedock/skills plugins/voicedock/README.md plugins/voicedock/LICENSE build/openai/
+          cp plugins/voicedock/.claude-plugin/icon.png build/openai/assets/logo.png
+          cd build/openai && zip -r ../../voicedock-openai-plugin.zip .
       - name: Attach to the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" voicedock-plugin.zip --clobber
+        run: gh release upload "${{ github.event.release.tag_name }}" voicedock-plugin.zip voicedock-openai-plugin.zip --clobber

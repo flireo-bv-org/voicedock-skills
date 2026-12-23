@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Manifests are valid JSON
         run: |
-          for f in plugins/voicedock/.claude-plugin/plugin.json .claude-plugin/marketplace.json plugins/voicedock/.mcp.json; do
+          for f in plugins/voicedock/.claude-plugin/plugin.json .claude-plugin/marketplace.json plugins/voicedock/.mcp.json openai/plugin.json openai/mcp.json; do
             python3 -m json.tool "$f" > /dev/null || { echo "Invalid JSON: $f"; exit 1; }
           done
       - name: Plugin and marketplace names match
@@ -24,6 +24,21 @@ jobs:
           plugin=$(python3 -c "import json;print(json.load(open('plugins/voicedock/.claude-plugin/plugin.json'))['name'])")
           entry=$(python3 -c "import json;print(json.load(open('.claude-plugin/marketplace.json'))['plugins'][0]['name'])")
           [ "$plugin" = "$entry" ] || { echo "plugin.json name '$plugin' differs from marketplace entry '$entry'"; exit 1; }
+      - name: OpenAI package matches the plugin version and has 5+3 test cases
+        run: |
+          python3 - <<'EOF'
+          import json, sys
+          claude = json.load(open("plugins/voicedock/.claude-plugin/plugin.json"))
+          oa = json.load(open("openai/plugin.json"))
+          tc = oa["extensions"]["com.openai"]["review"]["test_cases"]
+          fouten = []
+          if oa["version"] != claude["version"]:
+              fouten.append(f"openai/plugin.json version {oa['version']} differs from {claude['version']}")
+          if len(tc["positive"]) != 5 or len(tc["negative"]) != 3:
+              fouten.append("OpenAI review needs exactly 5 positive and 3 negative test cases")
+          print("\n".join(fouten) or "ok")
+          sys.exit(1 if fouten else 0)
+          EOF
       - name: Plugin folder holds no workflow files
         run: |
           if find plugins -path '*/.github*' | grep -q .; then echo "plugins/ must not contain .github"; exit 1; fi

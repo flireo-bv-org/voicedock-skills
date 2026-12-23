@@ -2,6 +2,8 @@
 
 ## 1.1.5
 
+- Also packaged for the ChatGPT and Codex plugin directory (`voicedock-openai-plugin.zip`, built from the same skills).
+
 - Setting a SIP trunk, WhatsApp calling or your own provider API keys now happens outside the conversation: the connector no longer takes those secrets. The skill says where to do it in the dashboard, and which docs page covers doing it through the API yourself.
 
 ## 1.1.4
