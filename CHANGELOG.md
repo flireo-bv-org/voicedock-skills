@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.6
+
+- Skills no longer point to `listVoices`, which is deprecated and returns an empty list. They say where voices are set per provider, and to place a test call after a voice change, because an unsupported voice makes the call fail.
+
 ## 1.1.5
 
 - Also packaged for the ChatGPT and Codex plugin directory (`voicedock-openai-plugin.zip`, built from the same skills).

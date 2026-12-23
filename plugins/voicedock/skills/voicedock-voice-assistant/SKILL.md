@@ -7,7 +7,7 @@ description: Build, change and test a phone or web voice assistant on VoiceDock 
 
 VoiceDock runs AI voice assistants that answer and place phone calls and web calls. You configure an assistant as JSON; the platform runs speech recognition, the model, speech synthesis, tools and call control.
 
-Work in this order. Each step names a doc page the user can read for details. Model and voice names change: get voices with `listVoices`, and an unknown model name is refused on save with the list of valid ones.
+Work in this order. Each step names a doc page the user can read for details. Model and voice names change: an unknown model name is refused on save with the list of valid ones, and an unsupported voice makes the call fail, so ask the user for a test call after a voice change.
 
 Related skills in this plugin: `voicedock-model-choice` (step 2), `voicedock-prompting` (step 3), `voicedock-tools-and-transfers` (steps 4 to 6), `voicedock-test-and-review` (step 7).
 
@@ -49,7 +49,7 @@ Follow the skill `voicedock-prompting`.
 - **Pipeline**: `llm_config.provider` is `openai`, `google`, `mistral` or `xai`. Needs `stt_config` and `tts_config`; a request without `tts_config` is rejected. Most predictable, every call-control command works, wording is fully under your control.
 - **Speech-to-speech**: `openai_live`, `google_realtime`, `xai_realtime`, `elevenlabs_realtime`. The voice is `llm_config.voice`; `stt_config` and `tts_config` are ignored. Lowest latency and most natural turn-taking.
 
-Names are case-sensitive; use `listVoices` for voices.
+Names are case-sensitive. Voices are set per provider: `tts_config.voice_id` for a pipeline agent, `llm_config.voice` for a realtime model. Use a voice you know belongs to that provider, or ask the user to pick one from the voice list on doc.voicedock.ai. An unsupported voice can be saved but makes the call fail, so ask the user for a test call (a web call in the dashboard) after every voice change.
 
 ## 3. Write the prompt for that model
 

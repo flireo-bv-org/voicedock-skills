@@ -5,7 +5,7 @@ description: Choose the model, voice and setup for a VoiceDock assistant - pipel
 
 # Choosing the model for a VoiceDock assistant
 
-Model and voice names change and are case-sensitive. Get voices with `listVoices`; an unknown model name is refused on save with the list of valid ones. The user can find the full list at `https://doc.voicedock.ai/llms.txt`. This skill helps you pick; the docs give the exact names.
+Model and voice names change and are case-sensitive. An unknown model name is refused on save with the list of valid ones. Voices are set per provider: `tts_config.voice_id` for a pipeline agent, `llm_config.voice` for a realtime model. Use a voice you know belongs to that provider, or ask the user to pick one from the voice list on doc.voicedock.ai. An unsupported voice can be saved but makes the call fail, so ask the user for a test call (a web call in the dashboard) after every voice change. The user can find the full list at `https://doc.voicedock.ai/llms.txt`. This skill helps you pick; the docs give the exact names.
 
 ## 1. Start from the callers, not from the model
 
@@ -33,7 +33,7 @@ Model and voice names change and are case-sensitive. Get voices with `listVoices
 
 ## 4. Voice
 
-- Pick two or three candidate voices for the caller's language with `listVoices` (or the docs), and let the user listen to a test call with each. A voice is judged by a human ear; do not decide it for the user.
+- Pick two or three candidate voices for the caller's language from the voice list on doc.voicedock.ai, and let the user listen to a test call with each. A voice is judged by a human ear; do not decide it for the user.
 - A model's default voice is not a choice: check that gender and accent match the persona's name.
 - For EU-only setups, check the voice itself against the EU page, not only the language model.
 

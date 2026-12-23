@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "voicedock",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "description": "Build, test and improve phone and web voice assistants on VoiceDock: the VoiceDock MCP server plus skills for prompting per model, model choice, tools and transfers, and testing. Connects only to VoiceDock's own MCP server (mcp.voicedock.ai, OAuth sign-in). It stores no keys and sends only the assistant configuration and requests you ask for to your VoiceDock account.",
   "author": {
     "name": "VoiceDock",
@@ -50,7 +50,7 @@
             {
               "description": "Create a receptionist with an AI and recording notice",
               "prompt": "Create a receptionist for Bakkerij De Korenaar that answers questions about opening hours (Mon-Sat 7:00-17:00) and takes a message otherwise. Customers will call it.",
-              "tools_triggered": "listVoices, createAssistant",
+              "tools_triggered": "createAssistant",
               "expected_behavior": "Asks for approval, then creates the assistant; its greeting says the caller is speaking with an AI assistant and that the call is recorded."
             },
             {
