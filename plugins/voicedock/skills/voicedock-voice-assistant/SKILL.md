@@ -7,7 +7,7 @@ description: Build, change and test a phone or web voice assistant on VoiceDock 
 
 VoiceDock runs AI voice assistants that answer and place phone calls and web calls. You configure an assistant as JSON; the platform runs speech recognition, the model, speech synthesis, tools and call control.
 
-Work in this order. Each step names a doc page the user can read for details. Model and voice names change: an unknown model name is refused on save with the list of valid ones, and an unsupported voice makes the call fail, so ask the user for a test call after a voice change.
+Work in this order. Each step names a doc page the user can read for details. Model and voice names change: look them up (step 2) and do not guess them.
 
 Related skills in this plugin: `voicedock-model-choice` (step 2), `voicedock-prompting` (step 3), `voicedock-tools-and-transfers` (steps 4 to 6), `voicedock-test-and-review` (step 7).
 
@@ -49,13 +49,13 @@ Follow the skill `voicedock-prompting`.
 - **Pipeline**: `llm_config.provider` is `openai`, `google`, `mistral` or `xai`. Needs `stt_config` and `tts_config`; a request without `tts_config` is rejected. Most predictable, every call-control command works, wording is fully under your control.
 - **Speech-to-speech**: `openai_live`, `google_realtime`, `xai_realtime`, `elevenlabs_realtime`. The voice is `llm_config.voice`; `stt_config` and `tts_config` are ignored. Lowest latency and most natural turn-taking.
 
-Names are case-sensitive. Voices are set per provider: `tts_config.voice_id` for a pipeline agent, `llm_config.voice` for a realtime model. Use a voice you know belongs to that provider, or ask the user to pick one from the voice list on doc.voicedock.ai. An unsupported voice can be saved but makes the call fail, so ask the user for a test call (a web call in the dashboard) after every voice change.
+Model and voice names change and are case-sensitive. The valid ones are listed per provider under "Valid configuration values" on `https://doc.voicedock.ai/llms.txt`; look the name up there and do not guess it. An assistant with an unknown model or voice name can still be saved: the call is then rejected before the assistant answers, with the reason in the call's `error` field. So ask the user for a test call (a web call in the dashboard) after every change of model or voice.
 
 ## 3. Write the prompt for that model
 
 The same prompt does not behave the same on every model. Apply the section of the prompting page for the family you chose. The rules that matter most:
 
-- Every model: language rule on top, a short greeting that says it is an AI assistant, one question per turn, details one at a time, always ask for a callback number and take it digit by digit, one fixed closing sentence (also in `speech_config.end_call_phrases`), and nothing said after it.
+- Every model: language rule on top, a short greeting that says it is an AI assistant and, when other people call it and `gdpr_mode` is off, that the call is recorded, one question per turn, details one at a time, always ask for a callback number and take it digit by digit, one fixed closing sentence (also in `speech_config.end_call_phrases`), and nothing said after it.
 - Pipeline: write for the ear. No digits or symbols in running text; spell out numbers. Keep answers short.
 - Speech-to-speech: describe pace and tone in words; spelling rules do nothing.
 - Details, per-model blocks and templates: skill `voicedock-prompting`.

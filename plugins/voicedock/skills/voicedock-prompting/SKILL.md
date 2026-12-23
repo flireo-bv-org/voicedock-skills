@@ -98,7 +98,7 @@ After a test round, read the whole prompt again (and the backend instructions, a
 ## 8. Before it goes live
 
 - Every rule matches what the model can do (section 1).
-- Language block on top; short greeting with AI disclosure; one closing sentence also in `end_call_phrases`; nothing said after it.
+- Language block on top; short greeting with AI disclosure and, unless `gdpr_mode` is on, the recording notice; one closing sentence also in `end_call_phrases`; nothing said after it.
 - Callback number always asked, digit by digit; details one at a time.
 - No "let me check" without a lookup; no silence rule in the prompt; logic in code.
 - Then test it: skill `voicedock-test-and-review`.

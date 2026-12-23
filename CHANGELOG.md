@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.7
+
+- Correction: an unknown model or voice name on an assistant is not refused on save; the call is rejected when it starts. The skills now say where the valid names are listed and to test after a change.
+- The skills ask for a recording notice in the greeting, next to the AI notice, when other people call the assistant.
+
 ## 1.1.6
 
 - Skills no longer point to `listVoices`, which is deprecated and returns an empty list. They say where voices are set per provider, and to place a test call after a voice change, because an unsupported voice makes the call fail.

@@ -5,7 +5,7 @@ description: Choose the model, voice and setup for a VoiceDock assistant - pipel
 
 # Choosing the model for a VoiceDock assistant
 
-Model and voice names change and are case-sensitive. An unknown model name is refused on save with the list of valid ones. Voices are set per provider: `tts_config.voice_id` for a pipeline agent, `llm_config.voice` for a realtime model. Use a voice you know belongs to that provider, or ask the user to pick one from the voice list on doc.voicedock.ai. An unsupported voice can be saved but makes the call fail, so ask the user for a test call (a web call in the dashboard) after every voice change. The user can find the full list at `https://doc.voicedock.ai/llms.txt`. This skill helps you pick; the docs give the exact names.
+Model and voice names change and are case-sensitive. The valid ones are listed per provider under "Valid configuration values" on `https://doc.voicedock.ai/llms.txt`; look the name up there and do not guess it. An assistant with an unknown model or voice name can still be saved: the call is then rejected before the assistant answers, with the reason in the call's `error` field. So ask the user for a test call (a web call in the dashboard) after every change of model or voice. This skill helps you pick; the docs give the exact names.
 
 ## 1. Start from the callers, not from the model
 

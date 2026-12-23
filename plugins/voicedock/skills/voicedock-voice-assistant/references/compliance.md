@@ -7,6 +7,7 @@ Not legal advice: the business that runs the assistant decides what applies to i
 | Question | What to configure |
 |---|---|
 | Must callers know they speak with an AI? (In the EU the AI Act has transparency duties for AI systems that talk to people.) | Say "AI assistant" or "digital assistant" in the greeting, and answer honestly when asked. Test it. |
+| Do callers know the call is recorded? (Recording and transcription are on by default.) | Say so in the greeting when other people call the assistant. Not needed with `gdpr_mode`, or for an assistant only its owner calls. |
 | Must callers consent before the call is recorded or processed? | `recording_consent` (the caller presses a key; inbound phone calls). |
 | May call content be stored on the platform at all? | `gdpr_mode`: no transcript or recording kept; summary and analysis go only to your webhook. |
 | How long may recordings and transcripts be kept? | Retention per organisation; delete a single recording when a caller objects. |
