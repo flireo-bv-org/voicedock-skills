@@ -7,7 +7,7 @@ description: Build, change and test a phone or web voice assistant on VoiceDock 
 
 VoiceDock runs AI voice assistants that answer and place phone calls and web calls. You configure an assistant as JSON; the platform runs speech recognition, the model, speech synthesis, tools and call control.
 
-Work in this order. Each step names the doc page that is the source of truth; fetch it rather than relying on memory, because model and voice names change.
+Work in this order. Each step names a doc page the user can read for details. Model and voice names change: get voices with `listVoices`, and an unknown model name is refused on save with the list of valid ones.
 
 Related skills in this plugin: `voicedock-model-choice` (step 2), `voicedock-prompting` (step 3), `voicedock-tools-and-transfers` (steps 4 to 6), `voicedock-test-and-review` (step 7).
 
@@ -15,7 +15,7 @@ Related skills in this plugin: `voicedock-model-choice` (step 2), `voicedock-pro
 
 - Work through the VoiceDock MCP server that this plugin adds (`https://mcp.voicedock.ai/mcp`). The user signs in with their VoiceDock account in the browser (OAuth); there is no key to paste, read or store. One tool per API endpoint. Outbound calls, live call control, campaigns, starting test runs and adding or testing the user's own MCP servers are not available through this server: tell the user to do those in the VoiceDock dashboard. If the account has more than one organisation, call `listOrganizations` first and pass `organization_id` on every call.
 - Never ask for, read or handle API keys, passwords or tokens. Send only what the task needs to the VoiceDock MCP server.
-- Docs index for agents: `https://doc.voicedock.ai/llms.txt`. Its top section lists the rules and every valid provider, model and voice. Read it before writing any config.
+- The docs index `https://doc.voicedock.ai/llms.txt` lists every valid provider, model and voice, for the user to check.
 
 ## 1. Pin down what the assistant must do
 
@@ -29,18 +29,18 @@ Ask the user, or state your assumption, for each of these. They decide the confi
 | Transfers to a human? To which number? | Needs a trunk on the number (step 5) |
 | What happens with the outcome | Email, webhook or structured analysis (step 6) |
 | Callers in a noisy place (on the road, on site)? | Weighs the model choice |
-| Must call data stay in the EU (health, legal, public sector)? | Limits the providers for every component; read `https://doc.voicedock.ai/docs/platform/eu-data-sovereignty` |
+| Must call data stay in the EU (health, legal, public sector)? | Limits the providers for every component; see `https://doc.voicedock.ai/docs/platform/eu-data-sovereignty` |
 | Must callers consent to recording, or may content not be stored? | `recording_consent`, `gdpr_mode`, retention (`references/compliance.md`) |
 | What must the assistant never do (prices, advice, promises)? | A narrow scope is more reliable; hard promises stay with a human |
 
 ## 2. Choose pipeline or speech-to-speech
 
-Read `https://doc.voicedock.ai/docs/guides/prompting-per-model` first.
+Follow the skill `voicedock-prompting`.
 
 - **Pipeline**: `llm_config.provider` is `openai`, `google`, `mistral` or `xai`. Needs `stt_config` and `tts_config`; a request without `tts_config` is rejected. Most predictable, every call-control command works, wording is fully under your control.
 - **Speech-to-speech**: `openai_live`, `google_realtime`, `xai_realtime`, `elevenlabs_realtime`. The voice is `llm_config.voice`; `stt_config` and `tts_config` are ignored. Lowest latency and most natural turn-taking.
 
-Take model and voice names only from the "Valid configuration values" section of llms.txt. Names are case-sensitive.
+Names are case-sensitive; use `listVoices` for voices.
 
 ## 3. Write the prompt for that model
 

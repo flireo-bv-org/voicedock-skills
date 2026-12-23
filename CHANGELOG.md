@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.4
+
+- Skills no longer tell Claude to fetch instructions from the docs site; voices come from `listVoices` and an unknown model name is refused with the valid list. Doc links stay as reading for the user.
+
 ## 1.1.3
 
 - The plugin now lives in its own folder, `plugins/voicedock`. Installing from the marketplace works as before.

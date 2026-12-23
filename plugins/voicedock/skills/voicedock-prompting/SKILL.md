@@ -7,7 +7,7 @@ description: Write or fix the system prompt of a VoiceDock voice assistant for t
 
 A prompt that works on one voice model can be word for word wrong on another, and the failure is silent: the rule reads well and simply never happens. Decide the model first (skill `voicedock-model-choice`), then write for it.
 
-Source of truth: `https://doc.voicedock.ai/docs/guides/prompting-per-model`. Fetch it. This skill adds the order of work and the rules that most often decide whether a phone assistant works. For GPT-Live, also read `references/gpt-live.md`.
+Background for the user: `https://doc.voicedock.ai/docs/guides/prompting-per-model`. This skill adds the order of work and the rules that most often decide whether a phone assistant works. For GPT-Live, also read `references/gpt-live.md`.
 
 ## 1. What the prompt can steer
 
