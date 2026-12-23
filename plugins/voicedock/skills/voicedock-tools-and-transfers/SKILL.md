@@ -5,7 +5,7 @@ description: Add and phrase tools on a VoiceDock assistant so the model actually
 
 # Tools and transfers on VoiceDock
 
-Sources: `https://doc.voicedock.ai/docs/features/call-transfers`, `https://doc.voicedock.ai/docs/configuration/custom-tools`, `https://doc.voicedock.ai/docs/features/closing-phrases`, `https://doc.voicedock.ai/docs/features/call-analysis`, and for GPT-Live `https://doc.voicedock.ai/docs/integrations/openai-gpt-live-integration` (section Tools). Fetch them for exact schemas.
+Further reading for the user: `https://doc.voicedock.ai/docs/features/call-transfers`, `https://doc.voicedock.ai/docs/configuration/custom-tools`, `https://doc.voicedock.ai/docs/features/closing-phrases`, `https://doc.voicedock.ai/docs/features/call-analysis`, and for GPT-Live `https://doc.voicedock.ai/docs/integrations/openai-gpt-live-integration` (section Tools).
 
 ## 1. Transfer to a human
 

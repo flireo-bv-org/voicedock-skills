@@ -5,7 +5,7 @@ description: Choose the model, voice and setup for a VoiceDock assistant - pipel
 
 # Choosing the model for a VoiceDock assistant
 
-Model and voice names change. Take them only from the "Valid configuration values" section of `https://doc.voicedock.ai/llms.txt`; names are case-sensitive. This skill helps you pick; the docs give the exact names.
+Model and voice names change and are case-sensitive. Get voices with `listVoices`; an unknown model name is refused on save with the list of valid ones. The user can find the full list at `https://doc.voicedock.ai/llms.txt`. This skill helps you pick; the docs give the exact names.
 
 ## 1. Start from the callers, not from the model
 
