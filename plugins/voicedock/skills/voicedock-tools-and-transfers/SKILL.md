@@ -36,7 +36,7 @@ Sources: `https://doc.voicedock.ai/docs/features/call-transfers`, `https://doc.v
 - **Slow tools** (an outside knowledge source, an MCP server) leave the caller in silence: say in the prompt what to say while it runs, ask an outside chatbot one question at a time, and keep the most frequent answers in the prompt.
 - Say what to do when a tool fails or returns nothing: apologise briefly and take a message; never invent a result.
 - Tool names must be unique on an assistant, and a webhook tool cannot be called `end_call` or `transfer_call`: saving such an assistant is refused with a `400`.
-- Use the user's systems through their API or MCP server; never ask for their passwords.
+- Use the user's systems through their API or MCP server; never ask for their passwords. The user adds and tests their own MCP server in the VoiceDock dashboard; once it is there, reference it from the assistant's tools.
 
 ## 3. Ending the call
 

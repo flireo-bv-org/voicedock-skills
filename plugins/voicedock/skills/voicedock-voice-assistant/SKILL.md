@@ -13,7 +13,7 @@ Related skills in this plugin: `voicedock-model-choice` (step 2), `voicedock-pro
 
 ## 0. Connect
 
-- Work through the VoiceDock MCP server that this plugin adds (`https://mcp.voicedock.ai/mcp`). The user signs in with their VoiceDock account in the browser (OAuth); there is no key to paste, read or store. One tool per API endpoint. Outbound calls, live call control, campaigns and starting test runs are not available through this server: tell the user to do those in the VoiceDock dashboard. If the account has more than one organisation, call `listOrganizations` first and pass `organization_id` on every call.
+- Work through the VoiceDock MCP server that this plugin adds (`https://mcp.voicedock.ai/mcp`). The user signs in with their VoiceDock account in the browser (OAuth); there is no key to paste, read or store. One tool per API endpoint. Outbound calls, live call control, campaigns, starting test runs and adding or testing the user's own MCP servers are not available through this server: tell the user to do those in the VoiceDock dashboard. If the account has more than one organisation, call `listOrganizations` first and pass `organization_id` on every call.
 - Never ask for, read or handle API keys, passwords or tokens. Send only what the task needs to the VoiceDock MCP server.
 - Docs index for agents: `https://doc.voicedock.ai/llms.txt`. Its top section lists the rules and every valid provider, model and voice. Read it before writing any config.
 

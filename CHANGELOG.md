@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.3
+
+- The plugin now lives in its own folder, `plugins/voicedock`. Installing from the marketplace works as before.
+- Adding and testing your own MCP servers is done in the VoiceDock dashboard; the connector no longer offers those tools.
+
 ## 1.1.2
 
 - The plugin now works only through the VoiceDock MCP server with OAuth sign-in. Skills no longer point to other endpoints or to API keys; actions that need them (outbound calls, live call control, campaigns, starting Arena runs) are done in the VoiceDock dashboard.
