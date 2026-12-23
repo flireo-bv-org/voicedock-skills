@@ -1,13 +1,16 @@
 {
   "name": "voicedock",
-  "owner": { "name": "VoiceDock", "url": "https://voicedock.ai" },
+  "owner": {
+    "name": "VoiceDock",
+    "url": "https://voicedock.ai"
+  },
   "metadata": {
     "description": "Official VoiceDock plugins for Claude."
   },
   "plugins": [
     {
       "name": "voicedock",
-      "source": "./",
+      "source": "./plugins/voicedock",
       "description": "Build, test and improve voice assistants on VoiceDock: MCP server plus skills."
     }
   ]

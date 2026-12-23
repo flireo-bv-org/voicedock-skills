@@ -16,20 +16,23 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Manifests are valid JSON
         run: |
-          for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json .mcp.json; do
+          for f in plugins/voicedock/.claude-plugin/plugin.json .claude-plugin/marketplace.json plugins/voicedock/.mcp.json; do
             python3 -m json.tool "$f" > /dev/null || { echo "Invalid JSON: $f"; exit 1; }
           done
       - name: Plugin and marketplace names match
         run: |
-          plugin=$(python3 -c "import json;print(json.load(open('.claude-plugin/plugin.json'))['name'])")
+          plugin=$(python3 -c "import json;print(json.load(open('plugins/voicedock/.claude-plugin/plugin.json'))['name'])")
           entry=$(python3 -c "import json;print(json.load(open('.claude-plugin/marketplace.json'))['plugins'][0]['name'])")
           [ "$plugin" = "$entry" ] || { echo "plugin.json name '$plugin' differs from marketplace entry '$entry'"; exit 1; }
+      - name: Plugin folder holds no workflow files
+        run: |
+          if find plugins -path '*/.github*' | grep -q .; then echo "plugins/ must not contain .github"; exit 1; fi
       - name: Every skill has frontmatter with only name and description
         run: |
           python3 - <<'EOF'
           import pathlib, re, sys
           fouten = []
-          for p in sorted(pathlib.Path("skills").glob("*/SKILL.md")):
+          for p in sorted(pathlib.Path("plugins/voicedock/skills").glob("*/SKILL.md")):
               tekst = p.read_text(encoding="utf-8")
               m = re.match(r"^---\n(.*?)\n---\n", tekst, re.S)
               if not m:
