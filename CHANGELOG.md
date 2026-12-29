@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- Connecting the user's own phone system (3CX, FreePBX, Asterisk, Yeastar and others) or a number at Voys: when to choose it, what to check first, what the user does in the dashboard, and what the assistant needs for outbound calls and transfers.
+- The transfer tool works on incoming calls only; the skills now say so.
+
 ## 1.1.7
 
 - Correction: an unknown model or voice name on an assistant is not refused on save; the call is rejected when it starts. The skills now say where the valid names are listed and to test after a change.
