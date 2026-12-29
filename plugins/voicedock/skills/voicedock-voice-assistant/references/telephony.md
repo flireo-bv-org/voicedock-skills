@@ -23,7 +23,7 @@ The user does this in the dashboard, not through the connector: the setup shows 
 - **Check first whether it can work.** The system must support TLS with SRTP (SDES) and a trunk that signs in with a username and password. 3CX FREE and SMB cannot add their own trunk, and 3CX BASIC cannot call out this way.
 - **Every number that can arrive must be on the connection.** A call to another number is refused, and the dashboard shows which number arrived. Usually the phone system sent an extension or account ID as the called number.
 - **Outbound calls and transfers are a separate step** on the same connection. VoiceDock then signs in to the phone system and calls from there, on the user's own contract and with their own number.
-- **Countries**: the countries of the numbers on the connection, the rest of the EEA, the United Kingdom and Switzerland. The user can allow all countries. Premium-rate, satellite and emergency numbers stay blocked.
+- **Countries**: the countries of the numbers on the connection, the rest of the EEA, the United Kingdom and Switzerland. The user can allow all countries. Satellite and emergency numbers stay blocked, and so do known premium-rate numbers in Europe and some other countries. For other countries, the user blocks premium-rate numbers at the provider.
 - **Give the transfer tool fixed destinations.** Without them, a caller can ask to be put through to any number, on the user's bill.
 - Once it is connected, the number shows up in `listNumbers` like any other. Assign the assistant with `updateNumber` or in the dashboard. Leave the trunk on such a number alone: the connection manages it.
 
