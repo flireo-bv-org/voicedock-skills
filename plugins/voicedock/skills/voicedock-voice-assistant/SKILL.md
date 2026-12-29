@@ -19,7 +19,8 @@ Related skills in this plugin: `voicedock-model-choice` (step 2), `voicedock-pro
 
   | Setup | Where the user does it | Docs page for doing it through the API |
   |---|---|---|
-  | SIP trunk of their own provider (password) | Dashboard, Integrations | `https://doc.voicedock.ai/docs/configuration/sip-trunks` |
+  | Their own phone system, or a number at Voys (password) | Dashboard, Numbers, Connect your own telephony | Dashboard only; guides on `https://doc.voicedock.ai/docs/phone-systems` |
+  | SIP trunk at Telnyx or Twilio (password) | Dashboard, Integrations | `https://doc.voicedock.ai/docs/configuration/sip-trunks` |
   | WhatsApp calling (SIP password from Meta) | Dashboard, Numbers, the number, WhatsApp calling | `https://doc.voicedock.ai/docs/integrations/whatsapp-calling` |
   | Their own provider API keys (BYOK) | Dashboard, Integrations | `https://doc.voicedock.ai/docs/integrations/byok-setup` |
 
@@ -33,9 +34,9 @@ Ask the user, or state your assumption, for each of these. They decide the confi
 | Question | Why it matters |
 |---|---|
 | Language(s) of the callers | Model, voice and speech recognition language |
-| Inbound, outbound or both | Outbound needs a number of the user's own with a SIP trunk |
-| Which phone number | A managed number from VoiceDock, the user's own over a SIP trunk, or forwarding from their existing number (`references/telephony.md`) |
-| Transfers to a human? To which number? | Needs a trunk on the number (step 5) |
+| Inbound, outbound or both | Outbound needs a number of the user's own, with their phone system or a SIP trunk connected |
+| Which phone number | A managed number from VoiceDock, the user's own through their phone system or a SIP trunk, or forwarding from their existing number (`references/telephony.md`) |
+| Transfers to a human? To which number or extension? | Needs a trunk or a connected phone system on the number (step 5) |
 | What happens with the outcome | Email, webhook or structured analysis (step 6) |
 | Callers in a noisy place (on the road, on site)? | Weighs the model choice |
 | Must call data stay in the EU (health, legal, public sector)? | Limits the providers for every component; see `https://doc.voicedock.ai/docs/platform/eu-data-sovereignty` |
@@ -72,7 +73,7 @@ Built-in tools (transfer, end call, and others) and their parameters: `https://d
 ## 5. Phone number and transfers
 
 - Attach the assistant to a number (`updateNumber` with `assistant_id`). See `https://doc.voicedock.ai/docs/core-concepts/phone-numbers`.
-- A transfer leaves over the SIP trunk on the number the call came in on (`transfer_trunk_id`). A managed number has one already. A number the user brings needs one of their SIP trunks assigned, or the transfer fails mid-call.
+- A transfer leaves over the SIP trunk on the number the call came in on (`transfer_trunk_id`). A managed number has one already. A number the user brings needs one of their SIP trunks assigned, or the transfer fails mid-call. A number that arrives through the user's own phone system transfers through that phone system, or through the outbound login on the connection; do not assign another trunk to it.
 - Managed numbers cannot place outbound calls.
 - Behind forwarding or a phone system the caller ID is often the business's own number: the prompt must ask for a callback number. Place one test call after setting up forwarding to see what comes through (`references/telephony.md`).
 - Outbound: voicemail detection works on the first thing the other side says and does not hear the beep; keep `voicemail_message` short and self-contained (`https://doc.voicedock.ai/docs/features/voicemail-detection`).

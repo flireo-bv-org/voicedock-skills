@@ -14,7 +14,8 @@ Further reading for the user: `https://doc.voicedock.ai/docs/features/call-trans
 - Transfer to a direct or mobile number, never to the business's main number if that number forwards unanswered calls to the assistant: that is a loop.
 - Announce the transfer in one place only: either the prompt says what to say, or the destination has a `message`. Both, and the caller hears it twice.
 - On no answer or busy: never say the transfer worked. Take name, subject and callback number, read it back, close. Never let the model state an outcome it did not get from the tool ("nobody answers", "I tried").
-- The transfer leaves over the SIP trunk on the number the call came in on (`transfer_trunk_id`). A number the user brings needs one of their trunks assigned, or the transfer fails mid-call.
+- The transfer leaves over the SIP trunk on the number the call came in on (`transfer_trunk_id`). A number the user brings needs one of their trunks assigned, or the transfer fails mid-call. For a number that arrives through the user's own phone system, transfers are set on the connection in the dashboard (`https://doc.voicedock.ai/docs/phone-systems`).
+- The transfer tool works on incoming calls. On a call the assistant places itself it is not available: let it take a message or offer a callback.
 - Whether the person you transfer to sees the caller's number depends on the carrier; some refuse to present a number they do not own. Test what the receiving phone shows before promising it.
 - Transferring changes what real callers reach: set it up with the user's go and test it before the number goes live.
 
